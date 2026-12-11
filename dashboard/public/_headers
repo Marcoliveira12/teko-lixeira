@@ -1,0 +1,12 @@
+# Headers de segurança do painel no Cloudflare Pages.
+# A CSP começa em modo "Report-Only": o navegador só avisa no console o que
+# seria bloqueado, sem bloquear nada. Depois de conferir que não aparece
+# nenhum aviso, troque "Content-Security-Policy-Report-Only" por
+# "Content-Security-Policy".
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://*.firebaseio.com https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.tile.openstreetmap.org; font-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src https://*.firebaseio.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
